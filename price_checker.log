@@ -1,0 +1,27 @@
+[2025-11-11 11:40:54] Starting price monitoring bot
+[2025-11-11 11:50:28] Starting price monitoring bot
+[2025-11-11 11:58:08] Starting price monitoring bot
+[2025-11-11 11:58:10] Error in add_watcher: name 'url' is not defined
+[2025-11-11 11:58:19] Error in add_watcher: name 'url' is not defined
+[2025-11-11 12:00:31] Starting price monitoring bot
+[2025-11-11 12:01:38] Starting price monitoring bot
+[2025-11-11 12:01:54] Error in add_watcher: name 'url' is not defined
+[2025-11-11 12:05:07] Starting price monitoring bot
+[2025-11-11 12:07:22] Starting price monitoring bot
+[2025-11-11 12:07:32] Error in add_watcher: slice indices must be integers or None or have an __index__ method
+[2025-11-11 12:29:34] Starting price monitoring bot
+[2025-11-11 12:43:06] Starting price monitoring bot
+[2025-11-11 12:48:19] Starting price monitoring bot
+[2025-11-11 12:48:26] Error in add_watcher: slice indices must be integers or None or have an __index__ method
+[2025-11-11 12:49:12] Starting price monitoring bot
+[2025-11-11 12:49:15] Error in add_watcher: cannot access local variable 'url' where it is not associated with a value
+[2025-11-11 12:49:33] Starting price monitoring bot
+[2025-11-11 12:49:36] Error in add_watcher: too many values to unpack (expected 3)
+[2025-11-11 12:49:54] Starting price monitoring bot
+[2025-11-11 13:39:13] Starting price monitoring bot
+[2025-11-11 13:39:56] Starting price monitoring bot
+[2025-11-11 13:41:38] Starting price monitoring bot
+[2025-11-11 13:41:45] Error in add_watcher: too many values to unpack (expected 3)
+[2025-11-11 13:50:19] Starting price monitoring bot
+[2025-11-11 13:51:04] Error in add_watcher: empty separator
+[2025-11-11 13:52:19] Starting price monitoring bot
