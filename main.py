@@ -258,9 +258,9 @@ def delete_watcher(message):
 @bot.message_handler(commands=['check'])
 def check_now(message):
     try:
-        parts = message.text.split(' ')
+        parts = message.text.split()
         if len(parts) != 2:
-            bot.send_message(message.chat.id, "Неверный формат. Используйте: /check &lt;id&gt;")
+            bot.send_message(message.chat.id, "Неверный формат. Используйте: /check + ID ")
             return
 
         watch_id = parts[1]
@@ -286,10 +286,10 @@ def check_now(message):
             return
 
 
-        if current_price := float(watch_data['target_price']):
-            status = "🎉 ЦЕНА СНИЖЕНА!"
-        else:
-            "Цена пока выше целевой"
+        if current_price <= float(watch_data['target_price']):
+            status = 'Беги покупать!'
+        else:status = "Держимся!"
+
 
         bot.send_message(
             message.chat.id,
