@@ -7,10 +7,10 @@ import json
 import os
 from datetime import datetime
 import threading
-import Token
+from Token import token_s
 
 # Конфигурация
-TOKEN = Token.token_s  # Замените на ваш токен
+TOKEN = token_s  # Замените на ваш токен
 DB_FILE = "price_watchers.json"
 LOG_FILE = "price_checker.log"
 
@@ -99,12 +99,11 @@ def check_prices():
                           f"Текущая цена: *{current_price}* руб.\n" \
                           f"Ваша целевая цена: {target_price} руб.\n\n" \
                           f"[Перейти к товару]({url})"
-
-            try:
-                bot.send_message(chat_id, message, parse_mode="Markdown", disable_web_page_preview=False)
-                log(f"Notification sent to {chat_id} about {product_name}")
-            except Exception as e:
-                log(f"Error sending message to {chat_id}: {str(e)}")
+                try:
+                    bot.send_message(chat_id, message, parse_mode="Markdown", disable_web_page_preview=False)
+                    log(f"Notification sent to {chat_id} about {product_name}")
+                except Exception as e:
+                    log(f"Error sending message to {chat_id}: {str(e)}")
 
 # Обработчик команды /start
 @bot.message_handler(commands=['start'])
@@ -312,7 +311,7 @@ def check_now(message):
 def schedule_checker():
     # Проверяем цены два раза в день
     schedule.every().day.at("10:00").do(check_prices)
-    schedule.every().day.at("15:42").do(check_prices)
+    schedule.every().day.at("16:00").do(check_prices)
 
     while True:
         schedule.run_pending()
