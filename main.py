@@ -6,9 +6,11 @@ import time
 import json
 import os
 from datetime import datetime
+import threading
+import Token
 
 # Конфигурация
-TOKEN = "8367275574:AAHKP1ydGtFlB2MQorpuyY5XBg6BrllEM0I"  # Замените на ваш токен
+TOKEN = Token.token_s  # Замените на ваш токен
 DB_FILE = "price_watchers.json"
 LOG_FILE = "price_checker.log"
 
@@ -91,7 +93,7 @@ def check_prices():
             log(f"Checked price for {product_name}: current={current_price}, target={target_price}")
 
             # Если цена ниже или равна целевой, отправляем уведомление
-            if current_price := target_price:
+            if current_price <= target_price:
                 message = f"🔥 Цена снижена! 🔥\n\n" \
                           f"Товар: *{product_name}*\n" \
                           f"Текущая цена: *{current_price}* руб.\n" \
@@ -310,7 +312,7 @@ def check_now(message):
 def schedule_checker():
     # Проверяем цены два раза в день
     schedule.every().day.at("10:00").do(check_prices)
-    schedule.every().day.at("18:00").do(check_prices)
+    schedule.every().day.at("15:42").do(check_prices)
 
     while True:
         schedule.run_pending()
@@ -322,7 +324,6 @@ def main():
     log("Starting price monitoring bot")
 
     # Запускаем планировщик в отдельном потоке
-    import threading
     scheduler_thread = threading.Thread(target=schedule_checker)
     scheduler_thread.daemon = True
     scheduler_thread.start()
